@@ -1,14 +1,16 @@
 import re
 import asyncio
+import os
 from datetime import datetime, timedelta
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, ChatPermissions
 from aiogram.enums import ChatType, ParseMode
 from aiogram.client.default import DefaultBotProperties
 
-# ------------------- ВАЖЛИВО -------------------
-TOKEN = "8558921475:AAHSvMA4Rg_pkJJcn8fwzRxl9nlPcJAzoPg"
-# ----------------------------------------------
+# Отримуємо TOKEN з змінної середовища
+TOKEN = os.getenv("BOT_TOKEN")
+if not TOKEN:
+    raise ValueError("BOT_TOKEN environment variable not set")
 
 bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
